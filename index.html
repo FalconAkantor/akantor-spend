@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akantor / Spend. Aquí mandas tú.</title>
+<meta name="description" content="La app que junta tus bancos, te dice cómo vas a acabar el mes y te prepara un plan para quitarte años de hipoteca.">
+<meta name="author" content="Akantor">
+<meta name="theme-color" content="#ff5841">
+<meta property="og:title" content="Akantor / Spend. Aquí mandas tú.">
+<meta property="og:description" content="Pides 300.000 € para tu casa y devuelves casi 450.000. Pues no me daba la gana.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://falconakantor.github.io/akantor-spend/">
+<meta property="og:image" content="https://falconakantor.github.io/akantor-spend/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = "js"</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M2 28 12.6 4h6.2L8.2 28z"/><path d="M17.1 14.9 20.4 7.4 30 28h-6.6z"/><path d="M12.4 21.6h6.4V28h-6.4z"/></symbol>
+  <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 4h15v15h-4V10.800L5.800 21 3 18.200 13.200 8H5z"/></symbol>
+</svg>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Akantor / Spend, al principio"><svg aria-hidden="true"><use href="#logo"/></svg><span>Akantor / Spend</span></a>
+  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#bicho">Bicho</a><a href="#calcula">Calcula la tuya</a><a class="fijo" href="#video">Vídeo</a></nav>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+  <div class="pTit co">
+    <h1><span class="lin"><span>Akantor</span></span> <span class="lin"><span>/ Spend</span></span></h1>
+    <p class="pSub">El banco no es el dueño de tu dinero. Aquí mandas tú.</p>
+  </div>
+  <div class="pFig gr">
+    <canvas id="alambre" aria-hidden="true"></canvas>
+    <p class="mono fig" aria-hidden="true">Fig. <span id="figN">01</span> <span id="figT">Tu casa</span></p>
+    <button class="parar" id="parar" type="button">Parar movimiento</button>
+  </div>
+  <div class="pLat">
+    <div class="gr c1"><p>Una app que cuida tus cuentas, te avisa a tiempo y te quita años de hipoteca.</p></div>
+    <div class="ch c2">
+      <h2>Lo que vigila por ti</h2>
+      <ol class="mono lista">
+        <li>Cuentas</li><li>Gastos</li><li>Fin de mes</li><li>Recibos</li><li>Suscripciones</li><li>Lo que te deben</li><li>Viajes y compras</li><li>Nómina</li><li>Renta</li><li>Hipoteca</li>
+      </ol>
+      <div class="mono apuntes" id="apuntes" aria-hidden="true"></div>
+      <p class="mono peque">Datos ficticios</p>
+    </div>
+    <a class="co c3" href="#gancho"><svg aria-hidden="true"><use href="#flecha"/></svg><span>Mira por qué la hice</span></a>
+  </div>
+</section>
+
+<!-- UNA CASA Y MEDIA -->
+<section class="escena" id="gancho" data-alto="320" aria-labelledby="gT">
+  <div class="fijo ch">
+    <div class="gCab">
+      <h2 id="gT">Pides 300.000 € para tu casa.</h2>
+      <p class="gTotal"><span class="mono">Y al banco le devuelves</span><b><span id="gNum">449.528</span> €</b></p>
+    </div>
+    <div class="ladrillos" id="ladrillos" aria-hidden="true"></div>
+    <div class="gPie">
+      <p class="gP1"><i class="cua gris"></i>20 años pagando tu casa</p>
+      <p class="gP2"><i class="cua coral"></i>10 años pagando intereses</p>
+      <p class="gP3">Pagas una casa y media. Pues no me daba la gana.</p>
+    </div>
+    <p class="mono nota">Ejemplo inventado: 300.000 € a 30 años, al 2,9 % fijo. Cada bloque es un año de cuotas.</p>
+  </div>
+</section>
+
+<div class="cinta co" aria-hidden="true"><div><span>Tu casa / Tu mes / Tu viaje / Tu dinero / Tú mandas / </span><span>Tu casa / Tu mes / Tu viaje / Tu dinero / Tú mandas / </span></div></div>
+
+<!-- CÓMO FUNCIONA -->
+<section class="escena lado" id="como" data-alto="560" aria-label="Cómo funciona, en cuatro pasos">
+  <div class="fijo"><div class="tren" id="tren">
+
+    <article class="vagon gr">
+      <div class="vTxt"><p class="num" aria-hidden="true">1</p><h2>Junta todos tus bancos.</h2><p>Le das los extractos y te lo ordena todo. No te pide las claves ni se conecta a tu banco.</p></div>
+      <div class="vVis orden" aria-hidden="true" id="orden"></div>
+    </article>
+
+    <article class="vagon co">
+      <div class="vTxt"><p class="num" aria-hidden="true">2</p><h2>Díselo o enséñaselo.</h2><p>Mándale un audio o la foto del ticket. Lo apunta y tú solo dices que sí.</p></div>
+      <div class="vVis apunta" aria-hidden="true">
+        <div class="voz"><div class="onda" id="onda"></div><p>«Doce euros con cincuenta en la farmacia»</p></div>
+        <div class="hecho h1"><span>Compra farmacia</span><b>−12,50 €</b></div>
+        <div class="ticket"><p class="mono">SUPER LA PLAZA</p><p class="mono"><span>FRUTA</span><span>9,80</span></p><p class="mono"><span>PESCADO</span><span>17,40</span></p><p class="mono"><span>LECHE Y PAN</span><span>11,20</span></p><p class="mono tot"><span>TOTAL</span><span>38,40</span></p><i class="haz"></i></div>
+        <div class="hecho h2"><span>Super La Plaza</span><b>−38,40 €</b></div>
+      </div>
+    </article>
+
+    <article class="vagon ch">
+      <div class="vTxt"><p class="num" aria-hidden="true">3</p><h2>¿Un viaje? Apártalo.</h2><p>Ese dinero deja de contar. Así no te lo gastas sin querer en otra cosa.</p></div>
+      <div class="vVis aparta" aria-hidden="true">
+        <p class="mono">Tienes de verdad</p>
+        <b class="grande"><span id="apNum">3.427</span> €</b>
+        <div class="hucha"><span class="queda"></span><span class="lisboa"><em>Lisboa</em><b>400 €</b></span></div>
+      </div>
+    </article>
+
+    <article class="vagon hu">
+      <div class="vTxt"><p class="num" aria-hidden="true">4</p><h2>Lo que sobra, a tu hipoteca.</h2><p>Te prepara un plan de cinco años: cuánto adelantar y cuándo, sin dejarte sin colchón.</p></div>
+      <div class="vVis peld" aria-hidden="true"><div><b>6.000 €</b></div><div><b>12.000 €</b></div><div><b>18.000 €</b></div><div><b>24.000 €</b></div><div><b>30.000 €</b></div></div>
+    </article>
+
+  </div></div>
+</section>
+
+<!-- FIN DE MES -->
+<section class="escena" id="mes" data-alto="340" aria-labelledby="mT">
+  <div class="fijo gr">
+    <div class="mCab"><h2 id="mT">Hoy ya sabes cómo acabas el mes.</h2><p class="mFin"><span class="mono">El día <span id="mDia">31</span> tendrás</span><b><span id="mNum">2.192</span> €</b></p></div>
+    <svg class="escal" id="escal" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><path class="sombra"/><path class="linea"/></svg>
+    <ul class="mLeyenda"><li><span>Tu día a día</span><b>−251 €</b></li><li><span>Hipoteca</span><b>−1.249 €</b></li><li><span>Recibos</span><b>−146 €</b></li><li><span>Regalos de Navidad</span><b>−300 €</b></li></ul>
+    <p class="mono nota">Datos ficticios. Empiezas con 4.138 €.</p>
+  </div>
+</section>
+
+<!-- BICHO -->
+<section class="bicho co" id="bicho" aria-labelledby="bT">
+  <div class="bIzq">
+    <h2 id="bT">Este es Bicho. Pregúntale.</h2>
+    <p class="bTxt">Vive dentro de la app. Conoce tus cuentas y no te dice que sí por quedar bien.</p>
+    <div class="bPreg" role="group" aria-label="Preguntas para Bicho">
+      <button type="button" data-q="mes">¿Cómo voy este mes?</button>
+      <button type="button" data-q="lisboa">¿Me voy a Lisboa por 400 €?</button>
+      <button type="button" data-q="movil">¿Y un móvil de 450 €?</button>
+      <button type="button" data-q="hipo">¿Cuándo acabo la hipoteca?</button>
+      <button type="button" data-q="secreto">¿Cómo estás hecho?</button>
+    </div>
+  </div>
+  <div class="bDer">
+    <div class="globo" id="globo" aria-live="polite"><b id="gloT">¡Hola!</b><span id="gloS">Toca una pregunta y te contesto.</span></div>
+    <svg class="bi" id="bi" viewBox="4 16 92 66" role="img" aria-label="Bicho, el asistente de la app"><g class="cu"><path class="hd" d="M37.5 25.41H62.85A23.83 23.83 0 0 1 62.85 73.08H37.5A23.83 23.83 0 0 1 37.5 25.41Z"/><g class="ojos"><path class="oj" d="M39.61 45.32C40.35 52.12 40.11 52.86 36.95 53.2C33.8 53.54 33.4 52.88 32.66 46.07C31.92 39.27 32.17 38.54 35.32 38.19C38.47 37.85 38.87 38.52 39.61 45.32Z"/><path class="oj" d="M66.43 44.41C67.55 51.73 67.29 52.54 63.65 53.09C60.02 53.65 59.53 52.95 58.41 45.63C57.29 38.32 57.55 37.51 61.18 36.95C64.82 36.39 65.31 37.09 66.43 44.41Z"/><path class="feliz" d="M29.500 48.500Q36 39 42.500 48.500M55.500 48Q62 38.500 68.500 48"/></g><path class="ceja" d="M29 33 41 37M70 32 57 36"/></g></svg>
+    <p class="mono peque">Respuestas de ejemplo, con datos ficticios</p>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calcula ch" id="calcula" aria-labelledby="cT">
+  <div class="cTit"><h2 id="cT">¿Y a ti, cuánto te quita el banco?</h2><p>Mueve las barras con los números de tu hipoteca. No se guarda ni se envía nada.</p></div>
+  <form class="cForm" id="calc" onsubmit="return false">
+    <label><span>Te presta el banco</span><output id="oC"></output><input type="range" id="iC" min="50000" max="600000" step="5000" value="300000"></label>
+    <label><span>Años</span><output id="oN"></output><input type="range" id="iN" min="5" max="40" step="1" value="30"></label>
+    <label><span>Interés fijo</span><output id="oI"></output><input type="range" id="iI" min="0.5" max="6" step="0.1" value="2.9"></label>
+    <label><span>Adelantas cada año</span><output id="oE"></output><input type="range" id="iE" min="0" max="20000" step="500" value="6000"></label>
+    <label><span>Durante</span><output id="oA"></output><input type="range" id="iA" min="1" max="20" step="1" value="5"></label>
+  </form>
+  <div class="cGraf" aria-hidden="true">
+    <svg id="cSvg" viewBox="0 0 1000 420" preserveAspectRatio="none"><polygon class="aho"/><polyline class="sin"/><polyline class="con"/></svg>
+    <div class="cEje mono"><span>Hoy</span><span id="eCon"></span><span id="eSin"></span></div>
+    <p class="cLey"><span><i class="cua gris"></i>Sin hacer nada</span><span><i class="cua coral"></i>Adelantando</span></p>
+  </div>
+  <div class="cRes" id="cRes" aria-live="polite">
+    <div class="hu"><span>El banco se lleva en intereses</span><b id="rI"></b></div>
+    <div class="co"><span>Adelantando, te ahorras</span><b id="rA"></b></div>
+    <div class="gr"><span>Y terminas</span><b id="rT"></b></div>
+  </div>
+  <p class="mono nota">Cálculo orientativo: interés fijo, misma cuota, dos adelantos al año para acabar antes y sin comisiones. Tu banco puede cobrarte comisión. No es un consejo financiero.</p>
+</section>
+
+<!-- VÍDEO -->
+<section class="video gr" id="video" aria-labelledby="vT">
+  <h2 id="vT">Míralo en poco más de un minuto.</h2>
+  <video id="peli" controls playsinline preload="none" poster="video/portada-pc.jpg" aria-label="Vídeo de presentación de Akantor / Spend">
+    <track kind="captions" srclang="es" label="Español" src="video/subtitulos.vtt">
+    <a href="video/akantor-spend-pc.mp4">Ver el vídeo</a>
+  </video>
+</section>
+
+<!-- LO QUE NO HACE -->
+<section class="nunca ch" aria-labelledby="nT">
+  <h2 id="nT">Lo que nunca te va a pedir.</h2>
+  <ul>
+    <li><b>Tus claves del banco.</b><span>Le das el extracto y ya está.</span></li>
+    <li><b>Permiso para mover dinero.</b><span>Te propone. Quien mueve tu dinero eres tú.</span></li>
+    <li><b>Que confíes a ciegas.</b><span>Cada cifra te explica de dónde sale.</span></li>
+  </ul>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="dudas hu" aria-labelledby="dT">
+  <h2 id="dT">Preguntas normales</h2>
+  <div>
+    <details><summary>¿Me la puedo descargar ya?</summary><p>Todavía no. La hice para mí y la uso cada día. Si gusta, la preparo para que la pueda instalar cualquiera.</p></details>
+    <details><summary>¿Los datos que se ven son de alguien?</summary><p>No. Todo lo que sale en esta página y en el vídeo es inventado: cuentas, sueldos, compras y viajes.</p></details>
+    <details><summary>¿Dónde están mis cuentas?</summary><p>En mi caso, guardadas en mi ordenador de casa y con un PIN. Para leer extractos, fotos o preguntas difíciles, la app se apoya en una inteligencia artificial externa, que recibe lo que tiene que leer. Las cuentas las hace la app.</p></details>
+    <details><summary>¿Cómo está hecha por dentro?</summary><p>Eso me lo guardo. Lo que hace te lo cuento todo; cómo lo hace, no.</p></details>
+    <details><summary>¿Me va a decir en qué invertir?</summary><p>No. Te ayuda a ver tus cuentas y a planificar. Las decisiones son tuyas, y para temas serios está tu asesor.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final co" aria-labelledby="fT">
+  <h2 id="fT"><span class="lin"><span>Si te gusta,</span></span> <span class="lin"><span>la lanzo.</span></span></h2>
+  <div class="fAcc"><p>Compártela con alguien que tenga hipoteca. Si hay ganas, habrá app para todos.</p>
+  <button type="button" class="boton" id="compartir"><span id="compT" aria-live="polite">Compartir</span><svg aria-hidden="true"><use href="#flecha"/></svg></button></div>
+</section>
+</main>
+
+<footer class="pie ch"><p><svg aria-hidden="true"><use href="#logo"/></svg>Akantor / Spend</p><p class="mono">© 2026 Akantor. Todos los derechos reservados. Todos los datos son ficticios.</p></footer>
+<script src="movimiento.js" onerror="document.documentElement.className=''"></script>
+</body>
+</html>
